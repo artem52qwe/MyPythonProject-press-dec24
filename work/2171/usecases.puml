@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam dpi 160
+skinparam shadowing false
+skinparam ArrowColor #086661
+skinparam BackgroundColor white
+actor "Читатель" as A
+actor "Библиотекарь" as B
+rectangle "городская библиотека" {
+usecase "Регистрация" as U0
+usecase "Поиск по автору и названию" as U1
+usecase "Бронирование" as U2
+usecase "Возврат книги" as U3
+usecase "Отчёт о фонде" as U4
+}
+A --> U0
+A --> U1
+A --> U2
+B --> U0
+B --> U3
+B --> U4
+U2 ..> U1 : <<include>>
+@enduml

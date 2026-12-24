@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam dpi 160
+skinparam shadowing false
+skinparam ArrowColor #086661
+skinparam BackgroundColor white
+actor "Покупатель" as P0
+participant "Магазин" as P1
+participant "Оплата" as P2
+participant "Доставка" as P3
+autonumber
+P0 -> P1 : Выбрать товар «открытка»
+P0 -> P1 : Подтвердить корзину и адрес
+P1 -> P1 : Резерв и расчёт суммы
+P1 -> P2 : Запросить платёж
+P2 -> P1 : Платёж принят
+P1 -> P3 : Передать номер и адрес
+P3 -> P0 : Вручить товар
+P3 -> P1 : Подтвердить вручение
+P1 -> P0 : Обновить историю
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam dpi 160
+skinparam shadowing false
+skinparam ArrowColor #086661
+skinparam BackgroundColor white
+class "Читатель" as C0 {
+  -номерБилета
+  -имя
+  +зарегистрировать()
+}
+class "Бронь" as C1 {
+  -дата
+  -статус
+  +создать()
+  +снять()
+}
+class "Экземпляр" as C2 {
+  -инвНомер
+  -доступен
+  +выдать()
+  +вернуть()
+}
+class "Книга" as C3 {
+  -автор
+  -название
+  -жанр
+  +найти()
+  +описать()
+}
+C0 "1" -- "0..*" C1
+C1 "0..*" -- "1" C2
+C2 "1..*" -- "1" C3
+@enduml

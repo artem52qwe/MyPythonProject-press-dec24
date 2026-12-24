@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam dpi 160
+skinparam shadowing false
+skinparam ArrowColor #086661
+skinparam BackgroundColor white
+class "Покупатель" as C0 {
+  -id
+  -имя
+  +найти()
+  +заказать()
+}
+class "Заказ" as C1 {
+  -номер
+  -состояние
+  +итог()
+  +оплатить()
+}
+class "Позиция" as C2 {
+  -цена
+  -количество
+  +стоимость()
+}
+class "Товар" as C3 {
+  -артикул
+  -описание
+  +проверитьОстаток()
+}
+C0 "1" -- "0..*" C1
+C1 "1" *-- "1..*" C2
+C2 "0..*" -- "1" C3
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam dpi 160
+skinparam shadowing false
+skinparam ArrowColor #086661
+skinparam BackgroundColor white
+actor "Читатель" as P0
+participant "Каталог" as P1
+participant "Сервис брони" as P2
+participant "Фонд" as P3
+autonumber
+P0 -> P1 : Ввести автора и название
+P1 -> P3 : Найти свободные экземпляры
+P3 -> P1 : Список и номера
+P1 -> P0 : Показать результаты
+P0 -> P1 : Выбрать экземпляр
+P1 -> P2 : Передать билет и номер
+P2 -> P3 : Проверить и занять
+P3 -> P2 : Подтвердить резерв
+P2 -> P1 : Вернуть срок брони
+P1 -> P0 : Показать подтверждение
+@enduml

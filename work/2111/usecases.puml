@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam dpi 160
+skinparam shadowing false
+skinparam ArrowColor #086661
+skinparam BackgroundColor white
+actor "Покупатель" as A
+actor "Менеджер" as B
+rectangle "магазин печатной продукции" {
+usecase "Поиск товара" as U0
+usecase "Изменить корзину" as U1
+usecase "Оформить заказ" as U2
+usecase "Оплатить" as U3
+usecase "История заказов" as U4
+usecase "Отправить заказ" as U5
+}
+A --> U0
+A --> U1
+A --> U2
+A --> U3
+A --> U4
+B --> U5
+U2 ..> U3 : <<include>>
+@enduml
