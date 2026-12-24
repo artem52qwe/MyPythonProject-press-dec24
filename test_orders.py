@@ -18,3 +18,6 @@ class Checks(unittest.TestCase):
                 Orders().add_order("b", count)
             with self.assertRaises(ValueError):
                 price(count)
+
+    def test_ten(self):
+        self.assertEqual(price(10), 230)
